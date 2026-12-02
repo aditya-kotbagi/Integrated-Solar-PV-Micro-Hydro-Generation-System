@@ -1,0 +1,106 @@
+========================================================================
+INTEGRATED SOLAR PV AND CANAL-BASED MICRO HYDRO POWER GENERATION SYSTEM
+IMPLEMENTATION, CALCULATIONS & PROJECT ESTIMATION (PAGES 17 - 21)
+========================================================================
+
+------------------------------------------------------------------------
+1. CALCULATION FOR CANAL-BASED SYSTEM
+------------------------------------------------------------------------
+1. Water Pump Specification:
+   - Rating: 12 V, 5.8 to 6 Amps, 70 Watt
+   - Daily operating time = 4 hours/day
+   - Daily Energy Requirement = Pp(motor) * Hour
+     = 70 Watt * 4 hours = 280 Watt-hour/day
+
+2. Solar Panel Sizing:
+   - Average Sunlight = 5 hours/day
+   - Panel efficiency losses = 20%
+   - Required Solar Panel (Ps) = Ep / (Sun Hour * 0.8)
+     = 280 / (5 * 0.8) = 70 Watt
+
+3. Typical Flow Rates in Rural / Smaller Irrigation Canals:
+   - Minor distribution canals: often carry less than 0.25 m^3/sec
+   - Water channels / Field channels: 0.03 to 0.12 m^3/sec (30 - 120 Liters/second)
+   - Major / Semi-rural distributary canals: 0.5 to 5.5 m^3/sec
+
+4. Average Rural Canal Flow Rate Table:
+   +-----------------------+--------------------+------------------+
+   | Types of Canals       | Flow Rate (m^3/s)  | Flow Rate (L/s)  |
+   +-----------------------+--------------------+------------------+
+   | Field Channel         | 0.03 - 0.12        | 30 - 120         |
+   | Minor Distributary    | < 0.25             | < 250            |
+   | Medium Distributary   | 0.5 - 5.5          | 500 - 5500       |
+   +-----------------------+--------------------+------------------+
+
+5. Turbine Selection:
+   - Pelton Wheel type micro-hydro turbine
+   - Water strikes the cups tangentially & rotates the wheel
+   - Suitable for low flow & small-scale canal projects
+
+------------------------------------------------------------------------
+2. CALCULATION FOR PROTOTYPE SYSTEM
+------------------------------------------------------------------------
+Design Parameters:
+1. Flow (Q) = 20 - 30 LPM (up to 0.0005 m^3/sec)
+2. Available head (H) = 1.0 m (small head value)
+3. Turbine (spin-style) hydraulic efficiency (eta_t) = 0.25
+4. Generator efficiency (eta_g) = 0.85
+5. Water density (rho) = 1000 kg/m^3; Gravity (g) = 9.81 m/s^2
+6. Rotor diameter (D) = 0.25 m
+7. Runtime = 12 hours/day
+
+Step-by-Step Prototype Calculations:
+
+A. Flow Rate Conversion:
+   - 20 LPM = 20 / (1000 * 60) = 0.00033 m^3/sec
+   - 30 LPM = 30 / (1000 * 60) = 0.00050 m^3/sec
+
+B. Hydraulic Shaft Power (P_shaft = rho * g * Q * H * eta_t):
+   - For 20 LPM (0.00033 m^3/sec):
+     Hydraulic Power = 1000 * 9.81 * 0.00033 * 1 = 3.27 Watt
+     P_shaft = 3.27 * 0.25 = 0.8175 Watt
+   - For 30 LPM (0.00050 m^3/sec):
+     Hydraulic Power = 1000 * 9.81 * 0.00050 * 1 = 4.95 Watt
+     P_shaft = 4.95 * 0.25 = 1.22625 Watt
+
+C. Electrical Power After Generator (P_electric = P_shaft * eta_g):
+   - For 20 LPM = 0.8175 * 0.85 = 0.695 Watt
+   - For 30 LPM = 1.22625 * 0.85 = 1.04 Watt
+
+D. Daily Energy Produced (at 12 hours/day runtime):
+   - For 20 LPM = 0.695 W * 12 h = 8.34 Wh/day
+   - For 30 LPM = 1.04 W * 12 h = 12.5 Wh/day
+
+E. Nozzle Sizing (to create a focused water jet):
+   - Ideal Jet Speed (V) = sqrt(2 * g * h)
+     = sqrt(2 * 9.81 * 1) = sqrt(19.62) = 4.43 m/s
+   - Nozzle Area (A_nozzle = Q / V):
+     * For 20 LPM: A = 0.000333 / 4.43 = 7.53 * 10^-5 m^2 -> Diameter = 9.88 mm
+     * For 30 LPM: A = 0.000500 / 4.43 = 11.285 * 10^-5 m^2 -> Diameter = 12.0 mm
+   - Selected Nozzle Diameter = 10 - 12 mm for 1 m head
+
+F. Estimated Rotor Speed (Rough):
+   - Tip Speed (U) = V / 2 = 4.43 / 2 = 2.215 m/s
+   - Circumference = pi * D = 3.142 * 0.25 = 0.785 m
+   - RPM = (U / (pi * D)) * 60 = (2.215 / 0.785) * 60 = 169 RPM
+
+------------------------------------------------------------------------
+3. PROJECT ESTIMATION (TABLE 3.1 - PROTOTYPE COMPONENTS)
+------------------------------------------------------------------------
++------+----------------------------------------------+----------+-----------+
+| S.NO | COMPONENTS                                   | QUANTITY | PRICE(Rs) |
++------+----------------------------------------------+----------+-----------+
+| 1    | Solar Panel (12 Volt, 10 W)                  | 1        | 1,100     |
+| 2    | Water Turbine                                | 1        | 1,200     |
+| 3    | MPPT (10 V to 24 V, up to 10 Amps)           | 1        | 800       |
+| 4    | Generator (PMDC, Voltage: 5 to 12 V)         | 1        | 2,500     |
+| 5    | Battery:                                     |          |           |
+|      |   1) Li-Ion Battery                          | 1        | 1,300     |
+|      |   2) 3.3 V Li-Ion Cell (3 Cells)             | 2        | 1,200     |
+| 6    | Submersible Motor (12 V DC)                  | 1        | 1,150     |
+| 7    | Water Tank (50-liter tank)                   | 1        | 1,100     |
+| 8    | Iron Stand                                   | 1        | 4,200     |
+| 9    | Others                                       | -        | 2,800     |
++------+----------------------------------------------+----------+-----------+
+| TOTAL OVERALL ESTIMATION OF PROTOTYPE COMPONENTS              | 17,350/-  |
++---------------------------------------------------------------+-----------+
